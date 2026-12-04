@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Http\Controllers\Testing;
+
+#[Title]
+class ParentClass
+{
+    public string $name = "ParentClass";
+
+    public function __construct( string $name ) {
+        $this->name = $name;
+    }
+
+    public function getSalary(): string {
+        return "Salary of " . $this->name;
+    }
+}
+
+class ChildClass extends ParentClass
+{
+    public string $name = "ChildClass";
+
+    public function __construct( string $name ) {
+        parent::__construct($name);
+    }
+
+    public function getSalary(): string {
+        return "Salary of " . $this->name;
+    }
+}
+
+$user = new ParentClass("TestNameParent");
+$user2 = new ChildClass("TestNameChild");
+
+echo $user->getSalary(); // Outputs: Salary of TestNameParent
+echo $user2->getSalary(); // Outputs: Salary of TestNameChild
+
+//Napiš funkci filterAdults(array $people): array, která z pole lidí vrátí jen ty, kteří mají age >= 18.
+
+
+public function filterAdults(array $people): array
+{
+    return array_filter($people, function($p){
+        return $p['age'] >= 18;
+    });
+}
+
+public function filterAdults(array $people): array
+{
+    return array_filter($people, fn($p) => $p['age'] >= 18);
+}
+
+$people = [
+    ['name' => 'Tom', 'age' => 17],
+    ['name' => 'Eva', 'age' => 22],
+];
+
+public function addIsAdultFlag(array $people): array
+{
+    return array_map(function($p){
+        $p['is_adult'] = $p['age'] >= 18;
+        return $p;
+    }, $people);
+}
