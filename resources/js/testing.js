@@ -23,3 +23,5 @@ $.ajax({
         console.error('Error fetching other data:', error);
     }
 });
+
+// bez alertu
