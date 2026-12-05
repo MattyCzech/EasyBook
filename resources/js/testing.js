@@ -24,4 +24,4 @@ $.ajax({
     }
 });
 
-alert('Testing complete');
+// bez alertu
